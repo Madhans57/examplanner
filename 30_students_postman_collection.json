@@ -1,0 +1,458 @@
+{
+  "info": {
+    "name": "ExamPlanner - Create 30 Students",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create CSE Student 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student1\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 1\",\n  \"email\": \"cse1@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-001\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student2\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 2\",\n  \"email\": \"cse2@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-002\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student3\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 3\",\n  \"email\": \"cse3@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-003\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 4",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student4\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 4\",\n  \"email\": \"cse4@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-004\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 5",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student5\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 5\",\n  \"email\": \"cse5@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-005\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 6",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student6\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 6\",\n  \"email\": \"cse6@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-006\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 7",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student7\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 7\",\n  \"email\": \"cse7@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-007\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 8",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student8\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 8\",\n  \"email\": \"cse8@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-008\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 9",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student9\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 9\",\n  \"email\": \"cse9@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-009\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 10",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student10\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 10\",\n  \"email\": \"cse10@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-010\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 11",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student11\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 11\",\n  \"email\": \"cse11@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-011\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 12",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student12\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 12\",\n  \"email\": \"cse12@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-012\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 13",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student13\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 13\",\n  \"email\": \"cse13@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-013\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 14",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student14\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 14\",\n  \"email\": \"cse14@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-014\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create CSE Student 15",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"cse_student15\",\n  \"password\": \"password123\",\n  \"fullName\": \"CSE Student 15\",\n  \"email\": \"cse15@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"CSE-015\",\n  \"department\": \"CSE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student1\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 1\",\n  \"email\": \"ece1@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-001\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student2\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 2\",\n  \"email\": \"ece2@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-002\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student3\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 3\",\n  \"email\": \"ece3@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-003\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 4",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student4\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 4\",\n  \"email\": \"ece4@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-004\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 5",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student5\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 5\",\n  \"email\": \"ece5@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-005\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 6",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student6\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 6\",\n  \"email\": \"ece6@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-006\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 7",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student7\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 7\",\n  \"email\": \"ece7@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-007\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 8",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student8\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 8\",\n  \"email\": \"ece8@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-008\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 9",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student9\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 9\",\n  \"email\": \"ece9@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-009\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 10",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student10\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 10\",\n  \"email\": \"ece10@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-010\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 11",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student11\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 11\",\n  \"email\": \"ece11@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-011\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 12",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student12\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 12\",\n  \"email\": \"ece12@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-012\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 13",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student13\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 13\",\n  \"email\": \"ece13@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-013\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 14",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student14\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 14\",\n  \"email\": \"ece14@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-014\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create ECE Student 15",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "http://localhost:8081/api/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ece_student15\",\n  \"password\": \"password123\",\n  \"fullName\": \"ECE Student 15\",\n  \"email\": \"ece15@test.com\",\n  \"role\": \"ROLE_STUDENT\",\n  \"referenceCode\": \"ECE-015\",\n  \"department\": \"ECE\"\n}"
+        }
+      }
+    }
+  ]
+}

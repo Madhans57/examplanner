@@ -98,8 +98,9 @@ public class ScheduleService {
         if (invigilatorAssignmentRepository.existsByScheduleIdAndInvigilatorId(scheduleId, invigilator.getId())) {
             throw new ConflictException("Invigilator is already assigned to this schedule");
         }
-        if (invigilatorAssignmentRepository.existsDutyConflict(invigilator.getId(), schedule.getExamDate(), schedule.getSession())) {
-            throw new ConflictException("Invigilator already has a duty for the same date and session");
+        if (invigilatorAssignmentRepository.existsDutyConflictOutsideHall(
+                invigilator.getId(), schedule.getExamDate(), schedule.getSession(), schedule.getHall().getId())) {
+            throw new ConflictException("Invigilator already has a duty in another hall for the same date and session");
         }
 
         InvigilatorAssignment assignment = invigilatorAssignmentRepository.save(InvigilatorAssignment.builder()

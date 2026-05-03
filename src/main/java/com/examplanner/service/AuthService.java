@@ -25,6 +25,6 @@ public class AuthService {
         );
         User user = userRepository.findByUsername(request.username()).orElseThrow();
         AppUserDetails details = new AppUserDetails(user);
-        return new LoginResponse(jwtService.generateToken(details), jwtService.getExpirationMs(), DtoMapper.toUserResponse(user));
+        return new LoginResponse(jwtService.generateToken(details), DtoMapper.toUserResponse(user));
     }
 }

@@ -13,7 +13,7 @@ public interface ExamScheduleRepository extends JpaRepository<ExamSchedule, Long
 
     boolean existsByHallIdAndExamDateAndSession(Long hallId, LocalDate examDate, ExamSession session);
 
-    List<ExamSchedule> findByHallIdAndExamDateAndSession(Long hallId, LocalDate examDate, ExamSession session);
+    List<ExamSchedule> findByHallIdAndExamDateAndSessionOrderByIdAsc(Long hallId, LocalDate examDate, ExamSession session);
 
     @Query("SELECT COALESCE(SUM(es.expectedStudents), 0) FROM ExamSchedule es WHERE es.hall.id = :hallId AND es.examDate = :examDate AND es.session = :session")
     long sumExpectedStudentsByHallAndDateAndSession(
@@ -22,7 +22,18 @@ public interface ExamScheduleRepository extends JpaRepository<ExamSchedule, Long
             @Param("session") ExamSession session
     );
 
-    List<ExamSchedule> findByExamDateBetween(LocalDate startDate, LocalDate endDate);
+    @Query("""
+            select es
+            from ExamSchedule es
+            join fetch es.course
+            join fetch es.hall
+            where es.examDate between :startDate and :endDate
+            order by es.examDate, es.startTime, es.id
+            """)
+    List<ExamSchedule> findDetailedByExamDateBetween(
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate
+    );
 
     List<ExamSchedule> findByCourseId(Long courseId);
 
@@ -31,11 +42,13 @@ public interface ExamScheduleRepository extends JpaRepository<ExamSchedule, Long
     @Query("""
             select distinct es
             from ExamSchedule es
+            join fetch es.course
+            join fetch es.hall
             join Enrollment e on e.course.id = es.course.id
             where e.student.id = :studentId
             order by es.examDate, es.startTime
             """)
-    List<ExamSchedule> findSchedulesForStudent(@Param("studentId") Long studentId);
+    List<ExamSchedule> findDetailedSchedulesForStudent(@Param("studentId") Long studentId);
 
     @Query("""
             select count(es) > 0

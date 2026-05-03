@@ -15,10 +15,12 @@ import com.examplanner.exception.ConflictException;
 import com.examplanner.repository.CourseRepository;
 import com.examplanner.repository.EnrollmentRepository;
 import com.examplanner.repository.ExamHallRepository;
+import com.examplanner.repository.SeatingPlanRepository;
 import com.examplanner.repository.StudentRepository;
 import com.examplanner.repository.UserRepository;
 import com.examplanner.service.ScheduleService;
 import com.examplanner.service.SeatingService;
+import java.util.Comparator;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -52,6 +54,9 @@ class ScheduleServiceIntegrationTest {
 
     @Autowired
     private ExamHallRepository examHallRepository;
+
+    @Autowired
+    private SeatingPlanRepository seatingPlanRepository;
 
     private Course algorithms;
     private Course databases;
@@ -108,6 +113,52 @@ class ScheduleServiceIntegrationTest {
                 LocalTime.of(13, 0),
                 LocalTime.of(16, 0)
         ))).isInstanceOf(ConflictException.class);
+    }
+
+    @Test
+    void shouldInterleaveStudentsFromTwoCoursesInSameHallAndSession() {
+        examHallRepository.findAll().stream()
+                .filter(hall -> hall.getCode().equals("H2"))
+                .findFirst()
+                .ifPresent(hall -> {
+                    hall.setActive(false);
+                    examHallRepository.save(hall);
+                });
+
+        Course circuits = courseRepository.save(Course.builder().code("ECE101").title("Circuits").credits(4).active(true).build());
+        Student eceStudentOne = createStudent("ece1", "ece1@example.com", "ECE-001");
+        Student eceStudentTwo = createStudent("ece2", "ece2@example.com", "ECE-002");
+        enroll(eceStudentOne, circuits);
+        enroll(eceStudentTwo, circuits);
+
+        LocalDate examDate = LocalDate.now().plusDays(3);
+        var cseSchedule = scheduleService.createSchedule(new CreateExamScheduleRequest(
+                algorithms.getId(),
+                examDate,
+                ExamSession.MORNING,
+                LocalTime.of(9, 0),
+                LocalTime.of(12, 0)
+        ));
+        var eceSchedule = scheduleService.createSchedule(new CreateExamScheduleRequest(
+                circuits.getId(),
+                examDate,
+                ExamSession.MORNING,
+                LocalTime.of(9, 0),
+                LocalTime.of(12, 0)
+        ));
+
+        assertThat(cseSchedule.hall().id()).isEqualTo(eceSchedule.hall().id());
+
+        seatingService.generateSeating(cseSchedule.id());
+
+        var courseOrder = seatingPlanRepository.findAll().stream()
+                .filter(plan -> plan.getSchedule().getId().equals(cseSchedule.id())
+                        || plan.getSchedule().getId().equals(eceSchedule.id()))
+                .sorted(Comparator.comparingInt(plan -> plan.getSeatRow() * 100 + plan.getSeatColumn()))
+                .map(plan -> plan.getSchedule().getCourse().getCode())
+                .toList();
+
+        assertThat(courseOrder).containsExactly("CSE101", "ECE101", "CSE101", "ECE101");
     }
 
     private Student createStudent(String username, String email, String code) {

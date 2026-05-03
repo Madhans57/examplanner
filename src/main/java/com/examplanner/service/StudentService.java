@@ -12,6 +12,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -28,10 +29,11 @@ public class StudentService {
     private final ExamScheduleRepository examScheduleRepository;
     private final SeatingPlanRepository seatingPlanRepository;
 
+    @Transactional(readOnly = true)
     public List<StudentScheduleResponse> getMySchedules(String username) {
         Student student = studentRepository.findByUserUsername(username)
                 .orElseThrow(() -> new NotFoundException("Student profile not found"));
-        return examScheduleRepository.findSchedulesForStudent(student.getId()).stream()
+        return examScheduleRepository.findDetailedSchedulesForStudent(student.getId()).stream()
                 .map(schedule -> new StudentScheduleResponse(
                         DtoMapper.toScheduleResponse(schedule),
                         seatingPlanRepository.findByScheduleIdAndStudentId(schedule.getId(), student.getId())
@@ -41,6 +43,7 @@ public class StudentService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public byte[] generateAdmitCard(String username, Long scheduleId) {
         Student student = studentRepository.findByUserUsername(username)
                 .orElseThrow(() -> new NotFoundException("Student profile not found"));

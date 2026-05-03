@@ -16,22 +16,16 @@ import org.springframework.stereotype.Service;
 public class JwtService {
 
     private final Key signingKey;
-    private final long expirationMs;
 
-    public JwtService(
-            @Value("${app.jwt.secret}") String secret,
-            @Value("${app.jwt.expiration-ms}") long expirationMs
-    ) {
+    public JwtService(@Value("${app.jwt.secret}") String secret) {
         byte[] keyBytes = secret.length() >= 32
                 ? secret.getBytes(StandardCharsets.UTF_8)
                 : Decoders.BASE64.decode(secret);
         this.signingKey = Keys.hmacShaKeyFor(keyBytes);
-        this.expirationMs = expirationMs;
     }
 
     public String generateToken(AppUserDetails userDetails) {
         Date now = new Date();
-        Date expiry = new Date(now.getTime() + expirationMs);
         return Jwts.builder()
                 .claims(Map.of(
                         "role", userDetails.getRole().name(),
@@ -39,7 +33,6 @@ public class JwtService {
                 ))
                 .subject(userDetails.getUsername())
                 .issuedAt(now)
-                .expiration(expiry)
                 .signWith(signingKey)
                 .compact();
     }
@@ -50,8 +43,7 @@ public class JwtService {
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
         Claims claims = extractAllClaims(token);
-        return claims.getSubject().equals(userDetails.getUsername())
-                && claims.getExpiration().after(new Date());
+        return claims.getSubject().equals(userDetails.getUsername());
     }
 
     private Claims extractAllClaims(String token) {
@@ -62,7 +54,4 @@ public class JwtService {
                 .getPayload();
     }
 
-    public long getExpirationMs() {
-        return expirationMs;
-    }
 }

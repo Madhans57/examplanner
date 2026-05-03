@@ -13,7 +13,6 @@ import com.examplanner.repository.AttendanceRecordRepository;
 import com.examplanner.repository.ExamReportRepository;
 import com.examplanner.repository.ExamScheduleRepository;
 import com.examplanner.repository.UserRepository;
-import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -22,6 +21,7 @@ import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Slf4j
@@ -56,15 +56,16 @@ public class ReportService {
         return DtoMapper.toReportResponse(report);
     }
 
+    @Transactional(readOnly = true)
     public List<ExamReportResponse> fetchReports(ReportType reportType, LocalDate startDate, LocalDate endDate) {
-        return examReportRepository.findByReportTypeAndReportDateBetweenOrderByGeneratedAtDesc(reportType, startDate, endDate)
+        return examReportRepository.findDetailedByReportTypeAndReportDateBetween(reportType, startDate, endDate)
                 .stream()
                 .map(DtoMapper::toReportResponse)
                 .toList();
     }
 
     private Map<String, Object> attendanceReport(LocalDate startDate, LocalDate endDate) {
-        List<ExamSchedule> schedules = examScheduleRepository.findByExamDateBetween(startDate, endDate);
+        List<ExamSchedule> schedules = examScheduleRepository.findDetailedByExamDateBetween(startDate, endDate);
         List<Map<String, Object>> items = schedules.stream().map(schedule -> {
             long presentCount = attendanceRecordRepository.countPresentByScheduleId(schedule.getId());
             double attendancePercentage = schedule.getExpectedStudents() == 0
@@ -90,7 +91,7 @@ public class ReportService {
     }
 
     private Map<String, Object> hallUtilizationReport(LocalDate startDate, LocalDate endDate) {
-        List<ExamSchedule> schedules = examScheduleRepository.findByExamDateBetween(startDate, endDate);
+        List<ExamSchedule> schedules = examScheduleRepository.findDetailedByExamDateBetween(startDate, endDate);
         List<Map<String, Object>> items = schedules.stream().map(schedule -> {
             double utilization = schedule.getHall().getCapacity() == 0
                     ? 0.0

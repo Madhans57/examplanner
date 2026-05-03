@@ -32,10 +32,12 @@ public interface InvigilatorAssignmentRepository extends JpaRepository<Invigilat
             where ia.invigilator.id = :invigilatorId
               and ia.schedule.examDate = :examDate
               and ia.schedule.session = :session
+              and ia.schedule.hall.id <> :hallId
             """)
-    boolean existsDutyConflict(
+    boolean existsDutyConflictOutsideHall(
             @Param("invigilatorId") Long invigilatorId,
             @Param("examDate") LocalDate examDate,
-            @Param("session") ExamSession session
+            @Param("session") ExamSession session,
+            @Param("hallId") Long hallId
     );
 }

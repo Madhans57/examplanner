@@ -34,7 +34,7 @@ public class SeatingService {
         ExamSchedule requestedSchedule = examScheduleRepository.findById(scheduleId)
                 .orElseThrow(() -> new NotFoundException("Exam schedule not found"));
 
-        List<ExamSchedule> allSchedules = examScheduleRepository.findByHallIdAndExamDateAndSession(
+        List<ExamSchedule> allSchedules = examScheduleRepository.findByHallIdAndExamDateAndSessionOrderByIdAsc(
                 requestedSchedule.getHall().getId(), requestedSchedule.getExamDate(), requestedSchedule.getSession());
 
         int totalExpectedStudents = 0;

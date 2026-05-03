@@ -39,6 +39,7 @@ com\examplanner\dto\UserResponse.class
 com\examplanner\entity\AttendanceRecord.class
 com\examplanner\entity\InvigilatorAssignment$InvigilatorAssignmentBuilder.class
 com\examplanner\dto\CourseResponse.class
+com\examplanner\config\OpenApiConfig.class
 com\examplanner\entity\ExamHall$ExamHallBuilder.class
 com\examplanner\dto\ErrorResponse$ErrorResponseBuilder.class
 com\examplanner\entity\ExamSchedule.class

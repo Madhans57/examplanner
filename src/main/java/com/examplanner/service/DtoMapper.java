@@ -2,6 +2,7 @@ package com.examplanner.service;
 
 import com.examplanner.dto.AttendanceRecordResponse;
 import com.examplanner.dto.CourseResponse;
+import com.examplanner.dto.EnrollmentResponse;
 import com.examplanner.dto.ExamReportResponse;
 import com.examplanner.dto.ExamScheduleResponse;
 import com.examplanner.dto.HallResponse;
@@ -10,6 +11,7 @@ import com.examplanner.dto.SeatingPlanResponse;
 import com.examplanner.dto.UserResponse;
 import com.examplanner.entity.AttendanceRecord;
 import com.examplanner.entity.Course;
+import com.examplanner.entity.Enrollment;
 import com.examplanner.entity.ExamHall;
 import com.examplanner.entity.ExamReport;
 import com.examplanner.entity.ExamSchedule;
@@ -27,10 +29,13 @@ public final class DtoMapper {
     public static UserResponse toUserResponse(User user) {
         String referenceCode = null;
         String department = null;
+        Long profileId = null;
         if (user.getStudentProfile() != null) {
+            profileId = user.getStudentProfile().getId();
             referenceCode = user.getStudentProfile().getStudentCode();
             department = user.getStudentProfile().getDepartment();
         } else if (user.getInvigilatorProfile() != null) {
+            profileId = user.getInvigilatorProfile().getId();
             referenceCode = user.getInvigilatorProfile().getEmployeeCode();
             department = user.getInvigilatorProfile().getDepartment();
         }
@@ -41,6 +46,7 @@ public final class DtoMapper {
                 user.getEmail(),
                 user.getRole(),
                 user.isEnabled(),
+                profileId,
                 referenceCode,
                 department
         );
@@ -48,6 +54,21 @@ public final class DtoMapper {
 
     public static CourseResponse toCourseResponse(Course course) {
         return new CourseResponse(course.getId(), course.getCode(), course.getTitle(), course.getCredits(), course.isActive());
+    }
+
+    public static EnrollmentResponse toEnrollmentResponse(Enrollment enrollment) {
+        Student student = enrollment.getStudent();
+        Course course = enrollment.getCourse();
+        return new EnrollmentResponse(
+                enrollment.getId(),
+                student.getId(),
+                student.getStudentCode(),
+                student.getUser().getFullName(),
+                course.getId(),
+                course.getCode(),
+                course.getTitle(),
+                enrollment.getEnrolledAt()
+        );
     }
 
     public static HallResponse toHallResponse(ExamHall hall) {

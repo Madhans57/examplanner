@@ -16,22 +16,9 @@ public class DataInitializer implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
 
     @Override
     public void run(String... args) throws Exception {
-        try {
-            jdbcTemplate.execute("CREATE INDEX idx_hall_id ON exam_schedules (hall_id)");
-        } catch (Exception e) {
-            log.info("Index idx_hall_id might already exist.");
-        }
-        try {
-            jdbcTemplate.execute("ALTER TABLE exam_schedules DROP INDEX uk_hall_date_session");
-            log.info("Successfully dropped uk_hall_date_session!");
-        } catch (Exception e) {
-            log.info("Failed or already dropped uk_hall_date_session.");
-        }
-
         if (!userRepository.existsByUsername("admin")) {
             User admin = User.builder()
                     .username("admin")

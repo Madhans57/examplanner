@@ -1,0 +1,34 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">EP</div>
+      <div class="sidebar-logo-text">ExamPlanner</div>
+      <div class="sidebar-logo-sub">Student Portal</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">My Exams</div>
+      <a class="nav-item" routerLink="schedules" routerLinkActive="active" id="nav-schedules">
+        <span>My Schedule</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-secondary w-full" (click)="logout()" id="btn-logout">Logout</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="topbar-title">Student Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="user-avatar">{{ userInitial }}</div>
+          <span class="user-name">{{ username }}</span>
+          <span class="badge badge-teal">Student</span>
+        </div>
+      </div>
+    </header>
+    <div class="page-content"><router-outlet /></div>
+  </div>
+</div>

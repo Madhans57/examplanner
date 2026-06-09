@@ -72,4 +72,17 @@ public interface ExamScheduleRepository extends JpaRepository<ExamSchedule, Long
             order by es.examDate, es.startTime
             """)
     List<ExamSchedule> findSchedulesForInvigilator(@Param("invigilatorId") Long invigilatorId);
+
+    /**
+     * Fetches all schedules with their associated course and hall in a single query.
+     * Prevents the N+1 query problem that occurs when iterating over schedules.
+     */
+    @Query("""
+            select es
+            from ExamSchedule es
+            join fetch es.course
+            join fetch es.hall
+            order by es.examDate desc, es.startTime
+            """)
+    List<ExamSchedule> findAllWithDetails();
 }

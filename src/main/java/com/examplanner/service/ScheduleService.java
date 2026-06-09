@@ -85,7 +85,7 @@ public class ScheduleService {
 
     @Transactional
     public List<ExamScheduleResponse> getSchedules() {
-        return examScheduleRepository.findAll().stream().map(DtoMapper::toScheduleResponse).toList();
+        return examScheduleRepository.findAllWithDetails().stream().map(DtoMapper::toScheduleResponse).toList();
     }
 
     @Transactional

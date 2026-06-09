@@ -8,6 +8,7 @@ import com.examplanner.dto.CreateExamScheduleRequest;
 import com.examplanner.dto.CreateHallRequest;
 import com.examplanner.dto.CreateUserRequest;
 import com.examplanner.dto.EnrollmentRequest;
+import com.examplanner.dto.EnrollmentResponse;
 import com.examplanner.dto.ExamReportResponse;
 import com.examplanner.dto.ExamScheduleResponse;
 import com.examplanner.dto.GenerateReportRequest;
@@ -93,6 +94,15 @@ public class AdminController {
     public ApiResponse<Void> enrollStudent(@Valid @RequestBody EnrollmentRequest request) {
         courseService.enrollStudent(request);
         return ApiResponse.<Void>builder().success(true).message("Student enrolled").build();
+    }
+
+    @GetMapping("/enrollments")
+    public ApiResponse<List<EnrollmentResponse>> getEnrollments() {
+        return ApiResponse.<List<EnrollmentResponse>>builder()
+                .success(true)
+                .message("Enrollments fetched")
+                .data(courseService.getEnrollments())
+                .build();
     }
 
     @DeleteMapping("/enrollments")

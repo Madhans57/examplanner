@@ -3,6 +3,7 @@ package com.examplanner.service;
 import com.examplanner.dto.CourseResponse;
 import com.examplanner.dto.CreateCourseRequest;
 import com.examplanner.dto.EnrollmentRequest;
+import com.examplanner.dto.EnrollmentResponse;
 import com.examplanner.exception.ConflictException;
 import com.examplanner.exception.NotFoundException;
 import com.examplanner.entity.Course;
@@ -44,6 +45,12 @@ public class CourseService {
 
     public List<CourseResponse> getCourses() {
         return courseRepository.findAll().stream().map(DtoMapper::toCourseResponse).toList();
+    }
+
+    public List<EnrollmentResponse> getEnrollments() {
+        return enrollmentRepository.findAllByOrderByEnrolledAtDesc().stream()
+                .map(DtoMapper::toEnrollmentResponse)
+                .toList();
     }
 
     @Transactional

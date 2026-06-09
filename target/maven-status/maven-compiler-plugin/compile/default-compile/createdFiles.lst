@@ -97,3 +97,4 @@ com\examplanner\dto\LoginRequest.class
 com\examplanner\dto\HallResponse.class
 com\examplanner\entity\Invigilator.class
 com\examplanner\entity\Course$CourseBuilder.class
+com\examplanner\dto\EnrollmentResponse.class

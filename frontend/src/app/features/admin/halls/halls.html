@@ -1,0 +1,118 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Exam Halls</h2>
+    <p class="page-subtitle">Manage examination venues and seating capacity</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreate()" id="btn-add-hall">Add Hall</button>
+</div>
+
+@if (error())   { <div class="alert alert-error mb-16"   id="halls-error">{{ error() }}</div> }
+@if (success()) { <div class="alert alert-success mb-16" id="halls-success">{{ success() }}</div> }
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else {
+
+  <div class="stats-grid mb-16">
+    <div class="stat-card">
+      <div class="stat-value">{{ halls().length }}</div>
+      <div class="stat-label">Total Halls</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ totalCapacity() }}</div>
+      <div class="stat-label">Total Capacity</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Rows</th>
+            <th>Columns</th>
+            <th>Capacity</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (halls().length === 0) {
+            <tr>
+              <td colspan="8">
+                <div class="empty-state">
+                  <div class="empty-state-title">No halls configured</div>
+                  <div class="empty-state-sub">Add a hall before creating exam schedules</div>
+                </div>
+              </td>
+            </tr>
+          }
+          @for (h of halls(); track h.id) {
+            <tr>
+              <td class="text-muted text-sm">{{ h.id }}</td>
+              <td><span class="badge badge-teal">{{ h.code }}</span></td>
+              <td><strong>{{ h.name }}</strong></td>
+              <td>{{ h.rowsCount }}</td>
+              <td>{{ h.columnsCount }}</td>
+              <td class="font-semibold">{{ h.capacity }} seats</td>
+              <td>
+                <span class="badge" [ngClass]="h.active ? 'badge-green' : 'badge-red'">
+                  {{ h.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-danger btn-sm" (click)="deleteHall(h.id)" id="btn-delete-hall-{{ h.id }}">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+@if (showModal()) {
+  <div class="modal-overlay" (click)="showModal.set(false)" id="modal-add-hall">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Add Exam Hall</span>
+        <button class="modal-close" (click)="showModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="hall-code">Hall Code <span class="required">*</span></label>
+          <input id="hall-code" class="form-control" [(ngModel)]="newHall.code" placeholder="e.g. HALL-A" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hall-name">Hall Name <span class="required">*</span></label>
+          <input id="hall-name" class="form-control" [(ngModel)]="newHall.name" placeholder="e.g. Examination Hall A" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="hall-rows">Rows <span class="required">*</span></label>
+            <input id="hall-rows" class="form-control" type="number" [(ngModel)]="newHall.rowsCount" min="1" (input)="onDimensionChange()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hall-cols">Columns <span class="required">*</span></label>
+            <input id="hall-cols" class="form-control" type="number" [(ngModel)]="newHall.columnsCount" min="1" (input)="onDimensionChange()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Total Capacity (auto-calculated)</label>
+          <input class="form-control" type="number" [value]="newHall.rowsCount * newHall.columnsCount" readonly style="background:var(--clr-bg);color:var(--txt-secondary)" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" (click)="createHall()" [disabled]="submitting()" id="btn-submit-hall">
+          {{ submitting() ? 'Creating...' : 'Create Hall' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

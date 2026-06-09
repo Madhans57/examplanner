@@ -1,0 +1,144 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Users</h2>
+    <p class="page-subtitle">Manage user accounts and role assignments</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreate()" id="btn-create-user">Create User</button>
+</div>
+
+@if (error())   { <div class="alert alert-error mb-16"   id="users-error">{{ error() }}</div> }
+@if (success()) { <div class="alert alert-success mb-16" id="users-success">{{ success() }}</div> }
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else {
+  <div class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Reference</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (users().length === 0) {
+            <tr>
+              <td colspan="8">
+                <div class="empty-state">
+                  <div class="empty-state-title">No users found</div>
+                  <div class="empty-state-sub">Create your first user to get started</div>
+                </div>
+              </td>
+            </tr>
+          }
+          @for (u of users(); track u.id) {
+            <tr>
+              <td class="text-muted text-sm">{{ u.id }}</td>
+              <td><strong>{{ u.username }}</strong></td>
+              <td>{{ u.fullName }}</td>
+              <td class="text-secondary">{{ u.email }}</td>
+              <td><span class="badge" [ngClass]="roleBadge(u.role)">{{ roleLabel(u.role) }}</span></td>
+              <td><span class="text-sm">{{ u.referenceCode || '—' }}</span></td>
+              <td>
+                <span class="badge" [ngClass]="u.enabled ? 'badge-green' : 'badge-red'">
+                  {{ u.enabled ? 'Active' : 'Disabled' }}
+                </span>
+              </td>
+              <td class="td-actions">
+                <button class="btn btn-secondary btn-sm" (click)="openRole(u)" id="btn-role-{{ u.id }}">
+                  Change Role
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteUser(u)" id="btn-delete-{{ u.id }}">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+<!-- Create User Modal -->
+@if (showModal()) {
+  <div class="modal-overlay" (click)="showModal.set(false)" id="modal-create-user">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Create New User</span>
+        <button class="modal-close" (click)="showModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="new-username">Username <span class="required">*</span></label>
+          <input id="new-username" class="form-control" [(ngModel)]="newUser.username" placeholder="e.g. john_doe" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-fullname">Full Name <span class="required">*</span></label>
+          <input id="new-fullname" class="form-control" [(ngModel)]="newUser.fullName" placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-email">Email <span class="required">*</span></label>
+          <input id="new-email" class="form-control" type="email" [(ngModel)]="newUser.email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-password">Password <span class="required">*</span></label>
+          <input id="new-password" class="form-control" type="password" [(ngModel)]="newUser.password" placeholder="Min. 8 characters" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-role">Role <span class="required">*</span></label>
+          <select id="new-role" class="form-control" [(ngModel)]="newUser.role">
+            @for (r of roles; track r) { <option [value]="r">{{ roleLabel(r) }}</option> }
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-refcode">Reference Code <span class="required">*</span></label>
+          <input id="new-refcode" class="form-control" [(ngModel)]="newUser.referenceCode" placeholder="STU001 for student, INV001 for invigilator" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="new-dept">Department</label>
+          <input id="new-dept" class="form-control" [(ngModel)]="newUser.department" placeholder="e.g. Computer Science" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" (click)="createUser()" [disabled]="submitting()" id="btn-submit-create-user">
+          {{ submitting() ? 'Creating...' : 'Create User' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Change Role Modal -->
+@if (showRoleModal()) {
+  <div class="modal-overlay" (click)="showRoleModal.set(false)" id="modal-change-role">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Change Role — {{ selectedUser?.username }}</span>
+        <button class="modal-close" (click)="showRoleModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="change-role">New Role</label>
+          <select id="change-role" class="form-control" [(ngModel)]="newRole">
+            @for (r of roles; track r) { <option [value]="r">{{ roleLabel(r) }}</option> }
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showRoleModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" (click)="updateRole()" [disabled]="submitting()" id="btn-submit-role">
+          {{ submitting() ? 'Updating...' : 'Update Role' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

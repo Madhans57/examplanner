@@ -1,0 +1,88 @@
+.assign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.assign-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.assign-top {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.assign-course {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--txt-primary);
+  margin-bottom: 4px;
+}
+
+.assign-hall {
+  font-size: 13px;
+  color: var(--txt-secondary);
+  font-weight: 500;
+}
+
+.assign-details {
+  flex: 1;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assign-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 13.5px;
+  gap: 8px;
+}
+
+.assign-label {
+  color: var(--txt-secondary);
+  font-weight: 600;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  min-width: 80px;
+}
+
+.assign-incident {
+  padding: 10px 12px;
+  background: var(--clr-danger-lt);
+  border: 1px solid var(--clr-danger-bd);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.assign-actions {
+  padding: 14px 20px;
+  border-top: 1px solid var(--clr-border);
+  display: flex;
+  gap: 8px;
+}
+
+/* Attendance list in modal */
+.att-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.att-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+}

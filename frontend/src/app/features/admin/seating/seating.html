@@ -1,0 +1,84 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Seating Plans</h2>
+    <p class="page-subtitle">Generate and view exam hall seating arrangements</p>
+  </div>
+</div>
+
+@if (error())   { <div class="alert alert-error mb-16"   id="seating-error">{{ error() }}</div> }
+@if (success()) { <div class="alert alert-success mb-16" id="seating-success">{{ success() }}</div> }
+
+<!-- Controls -->
+<div class="card mb-24">
+  <div class="card-body">
+    <h3 class="card-title">Select Schedule</h3>
+    <div class="flex gap-3 items-end" style="flex-wrap:wrap">
+      <div class="form-group flex-1" style="min-width:260px">
+        <label class="form-label" for="seating-schedule">Exam Schedule</label>
+        <select id="seating-schedule" class="form-control" [(ngModel)]="selectedScheduleId" (change)="onScheduleChange()">
+          <option [ngValue]="0" disabled>Select a schedule</option>
+          @for (s of schedules(); track s.id) {
+            <option [ngValue]="s.id">{{ s.courseCode }} — {{ s.courseTitle }} ({{ s.examDate }})</option>
+          }
+        </select>
+      </div>
+      <button
+        class="btn btn-primary"
+        id="btn-generate-seating"
+        (click)="generateSeating()"
+        [disabled]="!selectedScheduleId() || generating()"
+      >
+        {{ generating() ? 'Generating...' : 'Generate Seating' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else if (seating().length > 0) {
+
+  <div class="stats-grid mb-16">
+    <div class="stat-card">
+      <div class="stat-value">{{ seating().length }}</div>
+      <div class="stat-label">Students Seated</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Code</th>
+            <th>Student Name</th>
+            <th>Seat Number</th>
+            <th>Row</th>
+            <th>Column</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (seat of seating(); track seat.studentId; let i = $index) {
+            <tr>
+              <td class="text-muted text-sm">{{ i + 1 }}</td>
+              <td><span class="badge badge-teal">{{ seat.studentCode }}</span></td>
+              <td><strong>{{ seat.studentName }}</strong></td>
+              <td><span class="badge badge-purple">{{ seat.seatNumber }}</span></td>
+              <td>{{ seat.seatRow }}</td>
+              <td>{{ seat.seatColumn }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+} @else if (selectedScheduleId()) {
+  <div class="card">
+    <div class="empty-state">
+      <div class="empty-state-title">No seating plan generated yet</div>
+      <div class="empty-state-sub">Click "Generate Seating" to create seating arrangements for this schedule</div>
+    </div>
+  </div>
+}

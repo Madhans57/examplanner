@@ -9,6 +9,7 @@ public record UserResponse(
         String email,
         Role role,
         boolean enabled,
+        Long profileId,
         String referenceCode,
         String department
 ) {

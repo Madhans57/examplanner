@@ -1,0 +1,101 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Enrollments</h2>
+    <p class="page-subtitle">Enroll students in courses and manage current registrations</p>
+  </div>
+</div>
+
+@if (error())   { <div class="alert alert-error mb-16"   id="enroll-error">{{ error() }}</div> }
+@if (success()) { <div class="alert alert-success mb-16" id="enroll-success">{{ success() }}</div> }
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else {
+
+  <!-- Enroll Form -->
+  <div class="card mb-24">
+    <div class="card-body">
+      <h3 class="card-title">Enroll a Student</h3>
+      <div class="form-grid-2" style="align-items:flex-end;gap:14px">
+        <div class="form-group">
+          <label class="form-label" for="enroll-student">Student <span class="required">*</span></label>
+          <select id="enroll-student" class="form-control" [(ngModel)]="enroll.studentId">
+            <option [ngValue]="0" disabled>Select student</option>
+            @for (s of students(); track s.id) {
+              <option [ngValue]="s.profileId">{{ s.fullName }} ({{ s.referenceCode }})</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="enroll-course">Course <span class="required">*</span></label>
+          <select id="enroll-course" class="form-control" [(ngModel)]="enroll.courseId">
+            <option [ngValue]="0" disabled>Select course</option>
+            @for (c of courses(); track c.id) {
+              <option [ngValue]="c.id">{{ c.code }} — {{ c.title }}</option>
+            }
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button
+            class="btn btn-primary w-full"
+            id="btn-enroll-student"
+            (click)="enrollStudent()"
+            [disabled]="submitting()"
+          >
+            {{ submitting() ? 'Enrolling...' : 'Enroll Student' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enrollment Table -->
+  <div class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Student Code</th>
+            <th>Course</th>
+            <th>Enrolled At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (enrollments().length === 0) {
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  <div class="empty-state-title">No enrollments found</div>
+                  <div class="empty-state-sub">Enroll a student above to get started</div>
+                </div>
+              </td>
+            </tr>
+          }
+          @for (e of enrollments(); track e.id) {
+            <tr>
+              <td><strong>{{ e.studentName }}</strong></td>
+              <td><span class="badge badge-teal">{{ e.studentCode }}</span></td>
+              <td>
+                <span class="font-semibold">{{ e.courseCode }}</span>
+                <span class="text-secondary"> — {{ e.courseTitle }}</span>
+              </td>
+              <td class="text-secondary text-sm">{{ e.enrolledAt | date:'dd MMM yyyy, HH:mm' }}</td>
+              <td>
+                <button
+                  class="btn btn-danger btn-sm"
+                  id="btn-remove-{{ e.id }}"
+                  (click)="removeEnrollment(e)"
+                  [disabled]="submitting()"
+                >
+                  Remove
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

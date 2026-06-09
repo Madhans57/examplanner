@@ -1,0 +1,92 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Courses</h2>
+    <p class="page-subtitle">Manage examination courses</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreate()" id="btn-add-course">Add Course</button>
+</div>
+
+@if (error())   { <div class="alert alert-error mb-16"   id="courses-error">{{ error() }}</div> }
+@if (success()) { <div class="alert alert-success mb-16" id="courses-success">{{ success() }}</div> }
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else {
+  <div class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Credits</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (courses().length === 0) {
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <div class="empty-state-title">No courses yet</div>
+                  <div class="empty-state-sub">Add a course to get started</div>
+                </div>
+              </td>
+            </tr>
+          }
+          @for (c of courses(); track c.id) {
+            <tr>
+              <td class="text-muted text-sm">{{ c.id }}</td>
+              <td><span class="badge badge-teal">{{ c.code }}</span></td>
+              <td><strong>{{ c.title }}</strong></td>
+              <td>{{ c.credits }} credits</td>
+              <td>
+                <span class="badge" [ngClass]="c.active ? 'badge-green' : 'badge-red'">
+                  {{ c.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-danger btn-sm" (click)="deleteCourse(c.id)" id="btn-delete-course-{{ c.id }}">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+@if (showModal()) {
+  <div class="modal-overlay" (click)="showModal.set(false)" id="modal-add-course">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Add New Course</span>
+        <button class="modal-close" (click)="showModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="course-code">Course Code <span class="required">*</span></label>
+          <input id="course-code" class="form-control" [(ngModel)]="newCourse.code" placeholder="e.g. CS301" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="course-title">Course Title <span class="required">*</span></label>
+          <input id="course-title" class="form-control" [(ngModel)]="newCourse.title" placeholder="e.g. Data Structures" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="course-credits">Credits <span class="required">*</span> (1–10)</label>
+          <input id="course-credits" class="form-control" type="number" [(ngModel)]="newCourse.credits" min="1" max="10" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" (click)="createCourse()" [disabled]="submitting()" id="btn-submit-course">
+          {{ submitting() ? 'Creating...' : 'Create Course' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

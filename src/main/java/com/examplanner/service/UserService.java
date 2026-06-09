@@ -71,8 +71,9 @@ public class UserService {
         return DtoMapper.toUserResponse(userRepository.findById(userId).orElseThrow());
     }
 
+    @Transactional
     public List<UserResponse> getAllUsers() {
-        return userRepository.findAll().stream().map(DtoMapper::toUserResponse).toList();
+        return userRepository.findAllWithProfiles().stream().map(DtoMapper::toUserResponse).toList();
     }
 
     @Transactional

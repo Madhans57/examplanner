@@ -1,0 +1,137 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">My Assignments</h2>
+    <p class="page-subtitle">View duties, mark attendance, and report incidents</p>
+  </div>
+</div>
+
+@if (error())   { <div class="alert alert-error mb-16"   id="assign-error">{{ error() }}</div> }
+@if (success()) { <div class="alert alert-success mb-16" id="assign-success">{{ success() }}</div> }
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else if (assignments().length === 0) {
+  <div class="card">
+    <div class="empty-state">
+      <div class="empty-state-title">No assignments yet</div>
+      <div class="empty-state-sub">Your exam duty assignments will appear here</div>
+    </div>
+  </div>
+} @else {
+  <div class="assign-grid">
+    @for (a of assignments(); track a.assignmentId) {
+      <div class="assign-card card">
+        <div class="assign-top">
+          <div>
+            <h3 class="assign-course">{{ a.courseTitle }}</h3>
+            <div class="assign-hall">{{ a.hallName }} <span class="text-muted">({{ a.hallCode }})</span></div>
+          </div>
+        </div>
+
+        <div class="assign-details">
+          <div class="assign-row">
+            <span class="assign-label">Date</span>
+            <span>{{ a.examDate | date:'dd MMM yyyy' }}</span>
+          </div>
+          <div class="assign-row">
+            <span class="assign-label">Session</span>
+            <span><span class="badge badge-teal">{{ a.session }}</span></span>
+          </div>
+          @if (a.instructions) {
+            <div class="assign-row">
+              <span class="assign-label">Instructions</span>
+              <span class="text-sm">{{ a.instructions }}</span>
+            </div>
+          }
+          @if (a.incidentReport) {
+            <div class="assign-incident">
+              <span class="assign-label">Incident Filed</span>
+              <p class="text-sm" style="margin-top:4px;color:var(--clr-danger)">{{ a.incidentReport }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="assign-actions">
+          <button class="btn btn-secondary btn-sm flex-1" id="btn-attendance-{{ a.assignmentId }}" (click)="openAttendance(a)">
+            Mark Attendance
+          </button>
+          <button class="btn btn-danger btn-sm flex-1" id="btn-incident-{{ a.assignmentId }}" (click)="openIncident(a)">
+            Report Incident
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+<!-- Attendance Modal -->
+@if (showAttendanceModal()) {
+  <div class="modal-overlay" (click)="showAttendanceModal.set(false)" id="modal-attendance">
+    <div class="modal" style="max-width:540px" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Mark Attendance — {{ selectedAssignment()?.courseTitle }}</span>
+        <button class="modal-close" (click)="showAttendanceModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="flex gap-2 items-end" style="flex-wrap:wrap">
+          <div class="form-group flex-1" style="min-width:120px">
+            <label class="form-label" for="att-student-id">Student ID</label>
+            <input id="att-student-id" class="form-control" type="number" [(ngModel)]="newEntry.studentId" placeholder="Student ID" />
+          </div>
+          <div class="form-group" style="min-width:120px">
+            <label class="form-label" for="att-status">Status</label>
+            <select id="att-status" class="form-control" [(ngModel)]="newEntry.status">
+              @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+            </select>
+          </div>
+          <button class="btn btn-secondary" id="btn-add-attendance-entry" (click)="addEntry()">Add</button>
+        </div>
+
+        @if (attendanceEntries.length > 0) {
+          <div class="att-list">
+            @for (entry of attendanceEntries; track $index; let i = $index) {
+              <div class="att-entry">
+                <span class="text-sm font-semibold">Student #{{ entry.studentId }}</span>
+                <span class="badge" [ngClass]="entry.status === 'PRESENT' ? 'badge-green' : 'badge-red'">{{ entry.status }}</span>
+                <button class="btn btn-danger btn-sm" (click)="removeEntry(i)">Remove</button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showAttendanceModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" id="btn-submit-attendance" (click)="submitAttendance()" [disabled]="submitting()">
+          {{ submitting() ? 'Submitting...' : 'Submit Attendance' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Incident Modal -->
+@if (showIncidentModal()) {
+  <div class="modal-overlay" (click)="showIncidentModal.set(false)" id="modal-incident">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Report Incident</span>
+        <button class="modal-close" (click)="showIncidentModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-warning text-sm">
+          This report will be permanently recorded against this assignment.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="incident-desc">Incident Description <span class="required">*</span></label>
+          <textarea id="incident-desc" class="form-control" [(ngModel)]="incidentReport" rows="5" placeholder="Describe the incident in detail"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showIncidentModal.set(false)">Cancel</button>
+        <button class="btn btn-danger" id="btn-submit-incident" (click)="submitIncident()" [disabled]="submitting()">
+          {{ submitting() ? 'Submitting...' : 'Submit Report' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

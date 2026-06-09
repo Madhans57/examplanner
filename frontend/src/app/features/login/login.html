@@ -1,0 +1,65 @@
+<div class="login-page">
+  <div class="login-card card">
+
+    <div class="login-brand">
+      <div class="login-brand-mark">EP</div>
+      <div>
+        <div class="login-brand-name">ExamPlanner</div>
+        <div class="login-brand-sub">Exam Management System</div>
+      </div>
+    </div>
+
+    <div class="login-heading">Sign in</div>
+    <p class="login-sub">Enter your assigned credentials to continue.</p>
+
+    @if (error()) {
+      <div class="alert alert-error">{{ error() }}</div>
+    }
+
+    <form class="login-form" (ngSubmit)="onSubmit()" id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input
+          id="username"
+          class="form-control"
+          type="text"
+          placeholder="e.g. admin"
+          [(ngModel)]="username"
+          name="username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrapper">
+          <input
+            id="password"
+            class="form-control"
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter your password"
+            [(ngModel)]="password"
+            name="password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="toggle-pw" (click)="showPassword = !showPassword" id="toggle-password">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
+
+      <button
+        class="btn btn-primary btn-lg w-full"
+        type="submit"
+        id="login-btn"
+        [disabled]="loading()"
+      >
+        {{ loading() ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+
+    <p class="login-footer">Contact your administrator if you need an account.</p>
+  </div>
+</div>

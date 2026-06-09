@@ -1,0 +1,151 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">Exam Schedules</h2>
+    <p class="page-subtitle">Create and manage exam timetables</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreate()" id="btn-create-schedule">Create Schedule</button>
+</div>
+
+@if (error())   { <div class="alert alert-error mb-16"   id="schedule-error">{{ error() }}</div> }
+@if (success()) { <div class="alert alert-success mb-16" id="schedule-success">{{ success() }}</div> }
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else {
+  <div class="card">
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Course</th>
+            <th>Hall</th>
+            <th>Date</th>
+            <th>Session</th>
+            <th>Time</th>
+            <th>Students</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (schedules().length === 0) {
+            <tr>
+              <td colspan="9">
+                <div class="empty-state">
+                  <div class="empty-state-title">No schedules yet</div>
+                  <div class="empty-state-sub">Create a schedule after enrolling students in a course</div>
+                </div>
+              </td>
+            </tr>
+          }
+          @for (s of schedules(); track s.id) {
+            <tr>
+              <td class="text-muted text-sm">{{ s.id }}</td>
+              <td>
+                <div class="font-semibold">{{ s.courseTitle }}</div>
+                <div class="text-muted text-sm">{{ s.courseCode }}</div>
+              </td>
+              <td>{{ s.hall.name }}</td>
+              <td>{{ s.examDate | date:'dd MMM yyyy' }}</td>
+              <td><span class="badge badge-teal">{{ s.session }}</span></td>
+              <td class="text-sm">{{ s.startTime }} – {{ s.endTime }}</td>
+              <td class="text-sm">{{ s.expectedStudents }}</td>
+              <td><span class="badge" [ngClass]="statusBadge(s.status)">{{ s.status }}</span></td>
+              <td>
+                <button class="btn btn-secondary btn-sm" (click)="openAssign(s.id)" id="btn-assign-{{ s.id }}">
+                  Assign Invigilator
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+<!-- Create Schedule Modal -->
+@if (showCreateModal()) {
+  <div class="modal-overlay" (click)="showCreateModal.set(false)" id="modal-create-schedule">
+    <div class="modal" style="max-width:520px" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Create Exam Schedule</span>
+        <button class="modal-close" (click)="showCreateModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info text-sm mb-16" style="margin-bottom:0">
+          A hall is automatically assigned based on enrollment count and availability.
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sch-course">Course <span class="required">*</span></label>
+          <select id="sch-course" class="form-control" [(ngModel)]="newSchedule.courseId">
+            <option [ngValue]="0" disabled>Select a course</option>
+            @for (c of courses(); track c.id) {
+              <option [ngValue]="c.id">{{ c.code }} — {{ c.title }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sch-date">Exam Date <span class="required">*</span></label>
+          <input id="sch-date" class="form-control" type="date" [(ngModel)]="newSchedule.examDate" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sch-session">Session <span class="required">*</span></label>
+          <select id="sch-session" class="form-control" [(ngModel)]="newSchedule.session">
+            @for (s of sessions; track s) { <option [value]="s">{{ s }}</option> }
+          </select>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="sch-start">Start Time <span class="required">*</span></label>
+            <input id="sch-start" class="form-control" type="time" [(ngModel)]="newSchedule.startTime" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sch-end">End Time <span class="required">*</span></label>
+            <input id="sch-end" class="form-control" type="time" [(ngModel)]="newSchedule.endTime" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showCreateModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" (click)="createSchedule()" [disabled]="submitting()" id="btn-submit-schedule">
+          {{ submitting() ? 'Creating...' : 'Create Schedule' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Assign Invigilator Modal -->
+@if (showAssignModal()) {
+  <div class="modal-overlay" (click)="showAssignModal.set(false)" id="modal-assign-invigilator">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-title">Assign Invigilator</span>
+        <button class="modal-close" (click)="showAssignModal.set(false)" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="assign-invigilator">Invigilator <span class="required">*</span></label>
+          <select id="assign-invigilator" class="form-control" [(ngModel)]="invigilatorId">
+            <option [ngValue]="0" disabled>Select invigilator</option>
+            @for (u of invigilators(); track u.id) {
+              <option [ngValue]="u.profileId">{{ u.fullName }} ({{ u.referenceCode }})</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="assign-instructions">Instructions (Optional)</label>
+          <textarea id="assign-instructions" class="form-control" [(ngModel)]="instructions" rows="3" placeholder="Specific instructions for this assignment"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="showAssignModal.set(false)">Cancel</button>
+        <button class="btn btn-primary" (click)="assignInvigilator()" [disabled]="submitting()" id="btn-submit-assign">
+          {{ submitting() ? 'Assigning...' : 'Assign' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

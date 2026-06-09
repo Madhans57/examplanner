@@ -1,0 +1,72 @@
+<div class="page-header">
+  <div>
+    <h2 class="page-title">My Exam Schedule</h2>
+    <p class="page-subtitle">View your upcoming exams and download admit cards</p>
+  </div>
+</div>
+
+@if (error()) { <div class="alert alert-error mb-16" id="stu-sched-error">{{ error() }}</div> }
+
+@if (loading()) {
+  <div class="loader-wrap"><div class="spinner"></div></div>
+} @else if (schedules().length === 0) {
+  <div class="card">
+    <div class="empty-state">
+      <div class="empty-state-title">No exams scheduled yet</div>
+      <div class="empty-state-sub">Your exam schedule will appear here once the administrator assigns one</div>
+    </div>
+  </div>
+} @else {
+  <div class="sched-grid">
+    @for (s of schedules(); track s.schedule.id) {
+      <div class="sched-card card">
+        <div class="sched-card-top">
+          <span class="badge badge-teal">{{ s.schedule.courseCode }}</span>
+          <h3 class="sched-course-name">{{ s.schedule.courseTitle }}</h3>
+        </div>
+
+        <div class="sched-details">
+          <div class="sched-row">
+            <span class="sched-label">Date</span>
+            <span>{{ s.schedule.examDate | date:'dd MMMM yyyy' }}</span>
+          </div>
+          <div class="sched-row">
+            <span class="sched-label">Session</span>
+            <span><span class="badge badge-teal">{{ s.schedule.session }}</span></span>
+          </div>
+          <div class="sched-row">
+            <span class="sched-label">Time</span>
+            <span>{{ s.schedule.startTime }} – {{ s.schedule.endTime }}</span>
+          </div>
+          <div class="sched-row">
+            <span class="sched-label">Hall</span>
+            <span>{{ s.schedule.hall.name }}</span>
+          </div>
+          @if (s.seating) {
+            <div class="sched-row">
+              <span class="sched-label">Seat</span>
+              <span>
+                <span class="badge badge-purple">{{ s.seating.seatNumber }}</span>
+                <span class="text-muted text-sm" style="margin-left:6px">Row {{ s.seating.seatRow }}, Col {{ s.seating.seatColumn }}</span>
+              </span>
+            </div>
+          } @else {
+            <div class="sched-row">
+              <span class="sched-label">Seat</span>
+              <span class="text-muted text-sm">Not assigned yet</span>
+            </div>
+          }
+        </div>
+
+        <button
+          class="btn btn-primary w-full"
+          id="btn-admit-{{ s.schedule.id }}"
+          (click)="downloadAdmitCard(s.schedule.id)"
+          [disabled]="downloading() === s.schedule.id"
+        >
+          {{ downloading() === s.schedule.id ? 'Downloading...' : 'Download Admit Card' }}
+        </button>
+      </div>
+    }
+  </div>
+}
